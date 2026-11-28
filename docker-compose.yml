@@ -1,9 +1,40 @@
 services:
   tamilmv-bot:
-    build: .
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: tamilmv-advanced-bot:latest
     container_name: tamilmv-bot
     restart: unless-stopped
     env_file:
       - .env
-    ports:
-      - "5090:5090"
+    environment:
+      # Override DB path so it lives in the mounted volume
+      DB_PATH: /app/data/bot_data.db
+      TZ: UTC
+    volumes:
+      - bot_data:/app/data
+    # If you ever need to expose a webhook port later:
+    # ports:
+    #   - "8080:8080"
+    logging:
+      driver: "json-file"
+      options:
+        max-size: "10m"
+        max-file: "3"
+    stop_grace_period: 30s
+    # Resource limits (adjust as needed)
+    deploy:
+      resources:
+        limits:
+          cpus: "0.50"
+          memory: 256M
+        reservations:
+          memory: 128M
+    security_opt:
+      - no-new-privileges:true
+    read_only: false
+
+volumes:
+  bot_data:
+    driver: local
