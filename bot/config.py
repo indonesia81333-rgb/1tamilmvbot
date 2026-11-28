@@ -6,7 +6,7 @@ load_dotenv()
 # Bot & Site Configuration
 BOT_TOKEN = os.getenv("BOT_TOKEN")
 TAMILMV_URL = os.getenv("TAMILMV_URL", "https://1tamilmv.com")
-RSS_FEED_URL = f"{TAMILMV_URL}/index.php?/discover/all.xml/"
+RSS_FEED_URL = f"{TAMILMV_URL}/index.php?/forums/topic"
 
 # Channel to auto-post new releases (optional)
 TARGET_CHANNEL_ID = os.getenv("TARGET_CHANNEL_ID")  # e.g., -1001234567890
